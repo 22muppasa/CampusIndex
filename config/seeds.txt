@@ -1,0 +1,8 @@
+# Conservative starter set. Each host's robots.txt was manually reviewed on 2026-09-05.
+# The crawler fetches and applies the current robots.txt again on every run.
+https://illinois.edu/
+https://catalog.illinois.edu/
+https://registrar.illinois.edu/academic-calendars/
+https://www.admissions.illinois.edu/
+https://www.library.illinois.edu/
+https://siebelschool.illinois.edu/

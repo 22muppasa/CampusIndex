@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search public University of Illinois Urbana-Champaign information with a search engine built from scratch.">
+  <title>CampusIndex — Search public UIUC information</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="top-rule" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="CampusIndex home">Campus<span>Index</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#coverage">Coverage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Independent student project</p>
+      <h1 id="page-title">Search public UIUC information.</h1>
+      <p class="hero-copy">Find pages across publicly accessible University of Illinois Urbana-Champaign websites—ranked by a search engine built from scratch.</p>
+
+      <form id="search-form" class="search-form" role="search" novalidate>
+        <label for="search-input">Search public UIUC websites</label>
+        <div class="search-row">
+          <div class="combobox-wrap">
+            <input id="search-input" name="q" type="search" required maxlength="200"
+                   placeholder="Try “academic calendar” or “CS 225”" autocomplete="off"
+                   autocapitalize="none" spellcheck="false" enterkeyhint="search"
+                   role="combobox" aria-autocomplete="list" aria-controls="suggestions"
+                   aria-expanded="false" aria-activedescendant="">
+            <div id="suggestions" class="suggestions" role="listbox" hidden></div>
+          </div>
+          <button type="submit">Search</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <div id="example-searches" class="examples">
+        <span>Try a search:</span>
+        <a href="/?q=academic+calendar">Academic calendar</a>
+        <a href="/?q=library+hours">Library hours</a>
+        <a href="/?q=CS+225">CS 225</a>
+        <a href="/?q=financial+aid">Financial aid</a>
+      </div>
+      <p class="technical-line">Custom inverted index <span>·</span> BM25 ranking <span>·</span> Typo-tolerant search</p>
+    </section>
+
+    <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <section id="results-section" class="results-shell" aria-labelledby="results-heading" hidden>
+      <div class="results-main">
+        <div id="correction" class="correction" hidden></div>
+        <h2 id="results-heading" tabindex="-1"></h2>
+        <p id="results-summary" class="results-summary"></p>
+        <div id="results" aria-busy="false"></div>
+        <nav id="pagination" class="pagination" aria-label="Search results pages" hidden></nav>
+      </div>
+      <aside class="compact-stats" aria-labelledby="compact-stats-title">
+        <h2 id="compact-stats-title">This index</h2>
+        <dl>
+          <div><dt>Pages indexed</dt><dd id="compact-documents">—</dd></div>
+          <div><dt>Unique terms</dt><dd id="compact-terms">—</dd></div>
+          <div><dt>Ranking</dt><dd>BM25</dd></div>
+          <div><dt>Source</dt><dd id="compact-source">—</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <div id="landing-content">
+      <section class="metrics-section" aria-labelledby="metrics-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Measured, never estimated</p>
+            <h2 id="metrics-heading">Index performance</h2>
+          </div>
+          <p>Current index coverage and a separately labeled synthetic performance run.</p>
+        </div>
+        <div id="metrics" class="metrics" aria-busy="true">
+          <article><span>Current pages indexed</span><strong id="metric-documents">—</strong></article>
+          <article><span>Unique terms</span><strong id="metric-terms">—</strong></article>
+          <article><span>Synthetic indexing throughput</span><strong id="metric-throughput">—</strong></article>
+          <article><span>Synthetic median top-10 latency</span><strong id="metric-latency">—</strong></article>
+        </div>
+        <p id="benchmark-details" class="benchmark-details">Loading index statistics…</p>
+      </section>
+
+      <section id="how-it-works" class="how-section" aria-labelledby="how-heading">
+        <p class="eyebrow">Under the hood</p>
+        <h2 id="how-heading">How CampusIndex works</h2>
+        <ol class="steps">
+          <li><span aria-hidden="true">01</span><h3>Crawl responsibly</h3><p>Visit only public pages permitted by each site’s crawl policy, with per-host rate limits.</p></li>
+          <li><span aria-hidden="true">02</span><h3>Build the index</h3><p>Tokenize each page and store its terms and document frequencies in a custom inverted index.</p></li>
+          <li><span aria-hidden="true">03</span><h3>Rank the results</h3><p>Use BM25 scoring, typo correction, and prefix suggestions to return relevant pages quickly.</p></li>
+        </ol>
+      </section>
+
+      <section id="coverage" class="coverage-section" aria-labelledby="coverage-heading">
+        <div class="coverage-mark" aria-hidden="true">C<span>I</span></div>
+        <div>
+          <p class="eyebrow">Transparent by design</p>
+          <h2 id="coverage-heading">Coverage</h2>
+          <p>A live CampusIndex snapshot contains public pages discovered from its configured UIUC seed sites; restricted, private, unsupported, and crawl-disallowed pages are excluded. The default offline demo is hand-authored and clearly labeled.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>CampusIndex is an independent student project and is not affiliated with or endorsed by the University of Illinois Urbana-Champaign. Content belongs to its source websites.</p>
+  </footer>
+  <div id="suggestion-status" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
