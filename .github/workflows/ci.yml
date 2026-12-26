@@ -18,3 +18,7 @@ jobs:
           java-version: "21"
       - name: Compile, lint, test, and package
         run: sh scripts/build.sh
+      - name: Check the recorded search ranks
+        run: |
+          java -cp build/classes:build/test-classes edu.illinois.campusindex.Relevance > /tmp/ranks.md
+          python3 -c "from pathlib import Path; assert Path('/tmp/ranks.md').read_text().strip() in Path('benchmarks/relevance.md').read_text()"

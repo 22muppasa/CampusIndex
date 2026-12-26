@@ -12,6 +12,8 @@ A Java 21 search engine built without application dependencies. In the **18-page
 
 This is an independent student project. It is not affiliated with or endorsed by the University of Illinois Urbana-Champaign.
 
+[Ranking evaluation](benchmarks/relevance.md) · Typo correction raised MRR@5 from 0.688 to 0.875 on 24 hand-written queries. All three remaining misses are listed alongside the successful cases.
+
 ## What is implemented
 
 - Sequential breadth-first crawler with strict domain boundaries, manual redirect validation, per-origin pacing, HTML/size limits, content deduplication, and current `robots.txt`, `X-Robots-Tag`, `noindex`, and `nofollow` enforcement.
