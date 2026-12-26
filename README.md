@@ -1,6 +1,14 @@
 # CampusIndex
 
-CampusIndex is a complete, dependency-free Java 21 search engine for publicly accessible UIUC information. It crawls within an explicit allowlist, enforces `robots.txt` and page-level indexing directives, builds its own inverted index, ranks with BM25, corrects likely typos, serves prefix suggestions, exposes JSON endpoints, and includes an accessible vanilla web interface.
+A Java 21 search engine built without application dependencies. In the **18-page offline demo**, a misspelled query still finds the University Library.
+
+![CampusIndex correcting libary to library in the bundled offline corpus](docs/libary.png)
+
+[Exact query](docs/library.png) · [Prefix suggestions](docs/comp.png) · [Run locally](#quick-start) · [Benchmark data](benchmarks/latest.md)
+
+**Search path** · Allowed hosts → tokenizer → inverted index + prefix trie → checksummed snapshot → BM25 search over HTTP.
+
+**Measured separately** · 1.956 ms p95 for warm loopback HTTP queries on 50,000 synthetic documents. The selected JVM trial used 250 warm-ups and 1,000 measured queries. This measures local latency only. Relevance and campus crawl coverage require separate evaluations.
 
 This is an independent student project. It is not affiliated with or endorsed by the University of Illinois Urbana-Champaign.
 
